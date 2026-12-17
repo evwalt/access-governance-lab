@@ -1,14 +1,14 @@
 // Run every five minutes. Compare consecutive geolocated successful sign-ins.
 SigninLogs
-| where TimeGenerated >= ago(245m) and tostring(ResultType) == "0"
+| where CreatedDateTime >= ago(245m) and tostring(ResultType) == "0"
 | extend UPN = tolower(UserPrincipalName), Geo = LocationDetails.geoCoordinates
 | extend Lat = todouble(Geo.latitude), Lon = todouble(Geo.longitude)
 | where isnotnull(Lat) and isnotnull(Lon)
-| order by UPN asc, TimeGenerated asc, Id asc
+| order by UPN asc, CreatedDateTime asc, Id asc
 | serialize
 | extend PreviousUPN = prev(UPN), PreviousId = prev(Id), PreviousIP = prev(IPAddress),
-         PreviousTime = prev(TimeGenerated), PreviousLat = prev(Lat), PreviousLon = prev(Lon)
-| where UPN == PreviousUPN and IPAddress != PreviousIP and TimeGenerated >= ago(5m)
-| extend Hours = (TimeGenerated - PreviousTime) / 1h,
+         PreviousTime = prev(CreatedDateTime), PreviousLat = prev(Lat), PreviousLon = prev(Lon)
+| where UPN == PreviousUPN and IPAddress != PreviousIP and CreatedDateTime >= ago(5m)
+| extend Hours = (CreatedDateTime - PreviousTime) / 1h,
          KM = geo_distance_2points(PreviousLon, PreviousLat, Lon, Lat) / 1000.0
 | where Hours > 0 and Hours <= 4 and KM >= 500 and KM / Hours > 900

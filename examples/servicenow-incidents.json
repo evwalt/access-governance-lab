@@ -17,7 +17,7 @@
   },
   {
     "short_description": "CASE-0003 mfa-fatigue: alex@dept.example",
-    "description": "3 MFA denials followed by success.\nEvidence: SIGN-M0, SIGN-M1, SIGN-M2, SIGN-M3\nConfirm the prompts with the user and revoke suspicious sessions.",
+    "description": "3 MFA denials followed by a successful push.\nEvidence: SIGN-M0, SIGN-M1, SIGN-M2, SIGN-M3\nConfirm the prompts with the user and revoke suspicious sessions.",
     "assignment_group": "Identity operations",
     "urgency": "1",
     "impact": "2",
@@ -41,7 +41,7 @@
   },
   {
     "short_description": "CASE-0006 unapproved-role-add: admin-alex@dept.example",
-    "description": "admin-dev@dept.example assigned User Administrator outside approved scope.\nEvidence: AUD-02\nValidate the assignment with the owner and remove if unauthorized.",
+    "description": "admin-dev@dept.example assigned User Administrator without a matching approval.\nEvidence: AUD-02\nValidate the assignment with the owner and remove if unauthorized.",
     "assignment_group": "Identity governance",
     "urgency": "1",
     "impact": "2",

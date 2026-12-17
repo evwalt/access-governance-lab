@@ -33,6 +33,13 @@ def is_denial(row):
                     for step in row.get("AuthenticationDetails", [])))
 
 
+def has_successful_push(row):
+    return any(step.get("authenticationMethod") == "Mobile app notification"
+               and step.get("succeeded") is True
+               and step.get("authenticationStepResultDetail") == "MFA successfully completed"
+               for step in row.get("AuthenticationDetails", []))
+
+
 def approved_change(row, upn, role, actor, timestamp, changes):
     return any(
         truth(change["approved"]) and change["ticket"]
@@ -77,9 +84,9 @@ def run(root, as_of):
             ))
 
     rows = sorted(read_jsonl(root / "fixtures/SigninLogs.jsonl"),
-                  key=lambda row: (utc(row["TimeGenerated"]), row["Id"]))
+                  key=lambda row: (utc(row["CreatedDateTime"]), row["Id"]))
     for row in rows:
-        timestamp = utc(row["TimeGenerated"])
+        timestamp = utc(row["CreatedDateTime"])
         if timestamp > as_of:
             break
         upn = row["UserPrincipalName"].casefold()
@@ -88,18 +95,22 @@ def run(root, as_of):
             spray[row["IPAddress"], window].append(row)
         if is_denial(row):
             denials[upn] = [item for item in denials[upn]
-                            if timestamp - utc(item["TimeGenerated"]) <= MFA_WINDOW]
+                            if timestamp - utc(item["CreatedDateTime"]) <= MFA_WINDOW]
             denials[upn].append(row)
         if row["ResultType"] != "0":
             continue
-        recent = [item for item in denials.pop(upn, [])
-                  if timedelta(0) < timestamp - utc(item["TimeGenerated"]) <= MFA_WINDOW]
-        if len(recent) >= 3 and row["AuthenticationRequirement"] == "multiFactorAuthentication":
-            emit("mfa-fatigue", upn, f"{len(recent)} MFA denials followed by success.", [*recent, row], "; IA-2")
+        if has_successful_push(row):
+            pending = denials.pop(upn, [])
+            recent = [item for item in pending
+                      if timedelta(0) < timestamp - utc(item["CreatedDateTime"]) <= MFA_WINDOW]
+            denials[upn] = [item for item in pending if utc(item["CreatedDateTime"]) == timestamp]
+            if len(recent) >= 3:
+                emit("mfa-fatigue", upn, f"{len(recent)} MFA denials followed by a successful push.",
+                     [*recent, row], "; IA-2")
         old = previous.get(upn)
         coords = row.get("LocationDetails", {}).get("geoCoordinates")
         if coords and old:
-            hours = (timestamp - utc(old["TimeGenerated"])).total_seconds() / 3600
+            hours = (timestamp - utc(old["CreatedDateTime"])).total_seconds() / 3600
             km = distance(old["LocationDetails"]["geoCoordinates"], coords)
             if (0 < hours <= 4 and km >= 500 and km / hours > 900
                     and old["IPAddress"] != row["IPAddress"]):
@@ -122,8 +133,8 @@ def run(root, as_of):
 
     changes = read_csv(root / "fixtures/approved-changes.csv")
     for row in sorted(read_jsonl(root / "fixtures/AuditLogs.jsonl"),
-                      key=lambda item: (utc(item["TimeGenerated"]), item["Id"])):
-        timestamp = utc(row["TimeGenerated"])
+                      key=lambda item: (utc(item["ActivityDateTime"]), item["Id"])):
+        timestamp = utc(row["ActivityDateTime"])
         if (timestamp > as_of or row["OperationName"] != "Add member to role"
                 or row["Result"].casefold() != "success"):
             continue
@@ -139,6 +150,6 @@ def run(root, as_of):
                     continue
                 role = json.loads(prop["newValue"])
                 if not approved_change(row, upn, role, actor, timestamp, changes):
-                    emit("unapproved-role-add", upn, f"{actor} assigned {role} outside approved scope.",
+                    emit("unapproved-role-add", upn, f"{actor} assigned {role} without a matching approval.",
                          [row], "; AC-2; AC-6")
     return Result(findings, {"cases.json": cases, "servicenow-incidents.json": payloads})

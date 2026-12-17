@@ -12,6 +12,8 @@ CONTROLS = "AC-2; AC-6; 164.308(a)(4)"
 def run(root, as_of):
     roles = read_yaml(root / "config/roles.yaml")
     accounts = {row["employee_id"]: row for row in read_csv(root / "fixtures/accounts.csv")}
+    if any(row.get("direct_licenses") is None for row in accounts.values()):
+        raise ValueError("Account inventory must include a direct_licenses column.")
     events = read_csv(root / "fixtures/hr.csv")
     recorded = {event["employee_id"] for event in events}
     effective = [event for event in events if day(event["effective"]) <= as_of.date()
@@ -41,7 +43,7 @@ def run(root, as_of):
                 "add": sorted(desired - present),
                 "remove": sorted((present & managed[key]) - desired),
             }
-        licenses = members(account["licenses"]) if account else set()
+        licenses = members(account["direct_licenses"]) if account else set()
         desired_licenses = {role["license"]} if role else set()
         changes["licenses"] = {
             "add": sorted(desired_licenses - licenses),

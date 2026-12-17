@@ -4,10 +4,10 @@ let StateHistory = _GetWatchlist('AccountStateHistory')
     | project UPN = tolower(tostring(UPN)), Effective = todatetime(Effective), State = tostring(State)
     | extend Source = iff(State in ("employed", "leaver"), "hr", "directory");
 SigninLogs
-| where TimeGenerated >= ago(5m) and tostring(ResultType) == "0"
+| where CreatedDateTime >= ago(5m) and tostring(ResultType) == "0"
 | extend UPN = tolower(UserPrincipalName)
 | join kind=inner StateHistory on UPN
-| where Effective <= TimeGenerated
+| where Effective <= CreatedDateTime
 | summarize arg_max(Effective, *) by Id, Source
 | where State in ("disabled", "leaver")
-| summarize States = make_set(State) by Id, UPN, TimeGenerated
+| summarize States = make_set(State) by Id, UPN, CreatedDateTime

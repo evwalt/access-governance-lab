@@ -1,5 +1,5 @@
-campaign,app,owner,upn,entitlement,due,decision
-2026-Q3,Case management,owner-case@dept.example,alex@dept.example,Case worker,2026-10-05,remove
-2026-Q3,Case management,owner-case@dept.example,bea@dept.example,Case worker,2026-10-05,
-2026-Q3,Case management,owner-case@dept.example,dev@dept.example,Case worker,2026-10-05,keep
-2026-Q3,Microsoft 365,owner-m365@dept.example,cam@dept.example,SPE_E3,2026-10-05,remove
+campaign,app,owner,upn,entitlement,due,decision,principal_id,entitlement_id
+2026-Q3,Case management,owner-case@dept.example,alex@dept.example,Case worker,2026-10-05,remove,case-user-001,case-worker
+2026-Q3,Case management,owner-case@dept.example,bea@dept.example,Case worker,2026-10-05,,case-user-002,case-worker
+2026-Q3,Case management,owner-case@dept.example,dev@dept.example,Case worker,2026-10-05,keep,case-user-003,case-worker
+2026-Q3,Microsoft 365,owner-m365@dept.example,cam@dept.example,SPE_E3,2026-10-05,remove,m365-user-001,SPE_E3

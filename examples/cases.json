@@ -7,7 +7,7 @@
     "evidence_rows": [
       {
         "Id": "SIGN-D1",
-        "TimeGenerated": "2026-10-11T08:00:00Z",
+        "CreatedDateTime": "2026-10-11T08:00:00Z",
         "UserPrincipalName": "bea@dept.example",
         "IPAddress": "192.0.2.10",
         "Location": "US",
@@ -30,7 +30,7 @@
     "evidence_rows": [
       {
         "Id": "SIGN-D5",
-        "TimeGenerated": "2026-10-14T11:00:00Z",
+        "CreatedDateTime": "2026-10-14T11:00:00Z",
         "UserPrincipalName": "state-only@dept.example",
         "IPAddress": "192.0.2.10",
         "Location": "US",
@@ -49,11 +49,11 @@
     "id": "CASE-0003",
     "who": "alex@dept.example",
     "what": "mfa-fatigue",
-    "detail": "3 MFA denials followed by success.",
+    "detail": "3 MFA denials followed by a successful push.",
     "evidence_rows": [
       {
         "Id": "SIGN-M0",
-        "TimeGenerated": "2026-10-15T09:00:00Z",
+        "CreatedDateTime": "2026-10-15T09:00:00Z",
         "UserPrincipalName": "alex@dept.example",
         "IPAddress": "192.0.2.10",
         "Location": "US",
@@ -69,7 +69,7 @@
       },
       {
         "Id": "SIGN-M1",
-        "TimeGenerated": "2026-10-15T09:01:00Z",
+        "CreatedDateTime": "2026-10-15T09:01:00Z",
         "UserPrincipalName": "alex@dept.example",
         "IPAddress": "192.0.2.10",
         "Location": "US",
@@ -85,7 +85,7 @@
       },
       {
         "Id": "SIGN-M2",
-        "TimeGenerated": "2026-10-15T09:02:00Z",
+        "CreatedDateTime": "2026-10-15T09:02:00Z",
         "UserPrincipalName": "alex@dept.example",
         "IPAddress": "192.0.2.10",
         "Location": "US",
@@ -101,14 +101,20 @@
       },
       {
         "Id": "SIGN-M3",
-        "TimeGenerated": "2026-10-15T09:05:00Z",
+        "CreatedDateTime": "2026-10-15T09:05:00Z",
         "UserPrincipalName": "alex@dept.example",
         "IPAddress": "192.0.2.10",
         "Location": "US",
         "ResultType": "0",
         "AuthenticationRequirement": "multiFactorAuthentication",
         "ConditionalAccessStatus": "success",
-        "AuthenticationDetails": []
+        "AuthenticationDetails": [
+          {
+            "authenticationMethod": "Mobile app notification",
+            "succeeded": true,
+            "authenticationStepResultDetail": "MFA successfully completed"
+          }
+        ]
       }
     ],
     "severity": "high",
@@ -124,7 +130,7 @@
     "evidence_rows": [
       {
         "Id": "SIGN-V1",
-        "TimeGenerated": "2026-10-15T10:00:00Z",
+        "CreatedDateTime": "2026-10-15T10:00:00Z",
         "UserPrincipalName": "eli@dept.example",
         "IPAddress": "192.0.2.10",
         "Location": "US",
@@ -137,11 +143,12 @@
             "latitude": 38.58,
             "longitude": -121.49
           }
-        }
+        },
+        "TimeGenerated": "2026-10-15T11:00:00Z"
       },
       {
         "Id": "SIGN-V2",
-        "TimeGenerated": "2026-10-15T10:30:00Z",
+        "CreatedDateTime": "2026-10-15T10:30:00Z",
         "UserPrincipalName": "eli@dept.example",
         "IPAddress": "203.0.113.10",
         "Location": "GB",
@@ -170,7 +177,7 @@
     "evidence_rows": [
       {
         "Id": "SIGN-S1",
-        "TimeGenerated": "2026-10-15T08:01:00Z",
+        "CreatedDateTime": "2026-10-15T08:01:00Z",
         "UserPrincipalName": "alex@dept.example",
         "IPAddress": "198.51.100.20",
         "Location": "US",
@@ -181,7 +188,7 @@
       },
       {
         "Id": "SIGN-S2",
-        "TimeGenerated": "2026-10-15T08:02:00Z",
+        "CreatedDateTime": "2026-10-15T08:02:00Z",
         "UserPrincipalName": "bea@dept.example",
         "IPAddress": "198.51.100.20",
         "Location": "US",
@@ -192,7 +199,7 @@
       },
       {
         "Id": "SIGN-S3",
-        "TimeGenerated": "2026-10-15T08:03:00Z",
+        "CreatedDateTime": "2026-10-15T08:03:00Z",
         "UserPrincipalName": "cam@dept.example",
         "IPAddress": "198.51.100.20",
         "Location": "US",
@@ -203,7 +210,7 @@
       },
       {
         "Id": "SIGN-S4",
-        "TimeGenerated": "2026-10-15T08:04:00Z",
+        "CreatedDateTime": "2026-10-15T08:04:00Z",
         "UserPrincipalName": "dev@dept.example",
         "IPAddress": "198.51.100.20",
         "Location": "US",
@@ -214,14 +221,15 @@
       },
       {
         "Id": "SIGN-S5",
-        "TimeGenerated": "2026-10-15T08:05:00Z",
+        "CreatedDateTime": "2026-10-15T08:05:00Z",
         "UserPrincipalName": "eli@dept.example",
         "IPAddress": "198.51.100.20",
         "Location": "US",
         "ResultType": "50126",
         "AuthenticationRequirement": "singleFactorAuthentication",
         "ConditionalAccessStatus": "failure",
-        "AuthenticationDetails": []
+        "AuthenticationDetails": [],
+        "TimeGenerated": "2026-10-15T11:00:00Z"
       }
     ],
     "severity": "high",
@@ -233,11 +241,11 @@
     "id": "CASE-0006",
     "who": "admin-alex@dept.example",
     "what": "unapproved-role-add",
-    "detail": "admin-dev@dept.example assigned User Administrator outside approved scope.",
+    "detail": "admin-dev@dept.example assigned User Administrator without a matching approval.",
     "evidence_rows": [
       {
         "Id": "AUD-02",
-        "TimeGenerated": "2026-10-15T09:16:00Z",
+        "ActivityDateTime": "2026-10-15T09:16:00Z",
         "OperationName": "Add member to role",
         "Result": "success",
         "CorrelationId": "30000000-0000-4000-8000-000000000001",
@@ -257,7 +265,8 @@
               }
             ]
           }
-        ]
+        ],
+        "TimeGenerated": "2026-10-15T19:00:00Z"
       }
     ],
     "severity": "high",

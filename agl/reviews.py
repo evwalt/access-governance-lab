@@ -9,6 +9,10 @@ def key(row):
     return row["app"], row["upn"].casefold(), row["entitlement"]
 
 
+def assignment_key(row):
+    return row["app"], row.get("principal_id"), row.get("entitlement_id")
+
+
 def run(root, as_of):
     campaign = read_yaml(root / "fixtures/review-campaign.yaml")
     exports = [read_yaml(root / f"fixtures/{name}.yaml") for name in ("review-start", "review-next")]
@@ -16,7 +20,9 @@ def run(root, as_of):
     records = sorted(read_csv(root / "fixtures/review-decisions.csv"), key=lambda row: day(row["date"]))
     recorded = [row for row in records if day(row["date"]) <= as_of.date()]
     decisions = {key(row): row for row in recorded}
-    still_assigned = {key(row) for row in following["assignments"]}
+    still_assigned = {assignment_key(row) for row in following["assignments"]}
+    unidentified_apps = {app for app, principal_id, entitlement_id in still_assigned
+                         if not (principal_id and entitlement_id)}
     due = day(campaign["due"])
     findings = []
     roster = []
@@ -25,8 +31,10 @@ def run(root, as_of):
         app, upn, entitlement = key(assignment)
         subject = f"{upn} / {app} / {entitlement}"
         owner = campaign["owners"][app]
+        stable_key = assignment_key(assignment)
         cohort = {"campaign": campaign["id"], "app": app, "owner": owner,
-                  "upn": upn, "entitlement": entitlement, "due": str(due)}
+                  "upn": upn, "entitlement": entitlement, "due": str(due),
+                  "principal_id": stable_key[1], "entitlement_id": stable_key[2]}
         decision = decisions.get(key(assignment))
         if decision and (decision["reviewer"] != owner
                          or day(decision["date"]) < day(initial["export_date"])
@@ -42,8 +50,9 @@ def run(root, as_of):
         if decision and decision["decision"] == "remove":
             export_date = day(following["export_date"])
             can_verify = (day(decision["date"]) < export_date <= as_of.date()
-                          and app in following["complete_apps"])
-            if can_verify and key(assignment) not in still_assigned:
+                          and app in following["complete_apps"] and app not in unidentified_apps
+                          and all(stable_key))
+            if can_verify and stable_key not in still_assigned:
                 status = "verified-closed"
             else:
                 status = "still-assigned" if can_verify else "awaiting-export"
@@ -54,10 +63,10 @@ def run(root, as_of):
                                       "verified_against": following["export_date"] if can_verify else ""})
     return Result(findings, {
         "evidence/review-roster.csv": (["campaign", "app", "owner", "upn", "entitlement", "due",
-                                        "decision"], roster),
+                                        "decision", "principal_id", "entitlement_id"], roster),
         "evidence/revocations.csv": (["campaign", "app", "owner", "upn", "entitlement", "due",
                                      "reviewer", "decision_date", "comment", "status",
-                                     "verified_against"], tracking),
+                                     "verified_against", "principal_id", "entitlement_id"], tracking),
         "evidence/review-decisions.csv": (["app", "upn", "entitlement", "decision", "reviewer",
                                            "date", "comment"], recorded),
     })

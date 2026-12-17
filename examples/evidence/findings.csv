@@ -4,14 +4,14 @@ lifecycle,enabled-leaver,bea@dept.example,An effective leaver is still enabled.,
 lifecycle,inactive-90-days,gio@dept.example,Last successful sign-in was at least 90 days ago.,AC-2; AC-6; 164.308(a)(4),2026-07-17T18:00:00Z
 lifecycle,orphan,orphan@dept.example,No HR record.,AC-2; AC-6; 164.308(a)(4),Accounts employee X001
 privileged,permanent-active-admin,admin-alex@dept.example,User Administrator,AC-2; AC-6,Entra directory role / Identity operations / User Administrator
-privileged,expired-justification,admin-lee@dept.example,Backup Operators expired 2026-10-10.,AC-2; AC-6,AD protected group / Directory operations / Backup Operators
+privileged,expired-role-access,admin-lee@dept.example,Assignment for Backup Operators ended 2026-10-10.,AC-2; AC-6,AD protected group / Directory operations / Backup Operators
 privileged,admin-without-resistant-mfa,admin-alex@dept.example,No phishing-resistant method is registered.,IA-2,Authentication methods: admin-alex@dept.example
 privileged,daily-use-admin,admin-alex@dept.example,Privileged account also serves as a daily-use mailbox.,AC-6,Privileged account register: admin-alex@dept.example
 privileged,sod-conflict,E001,User Administrator + Audit log administrator,AC-5,Privileged register and business roles: E001
 exposure,password-never-expires,svc-case,"Indicator present for CN=svc-case,OU=Service,DC=dept,DC=example.",IA-2,"CN=svc-case,OU=Service,DC=dept,DC=example"
 exposure,kerberoastable-user,svc-case,"Indicator present for CN=svc-case,OU=Service,DC=dept,DC=example.",AC-6; IA-2,"CN=svc-case,OU=Service,DC=dept,DC=example"
 exposure,unconstrained-delegation,svc-case,"Indicator present for CN=svc-case,OU=Service,DC=dept,DC=example.",AC-6,"CN=svc-case,OU=Service,DC=dept,DC=example"
-exposure,stale-privileged-account,old-backup,"Indicator present for CN=old-backup,OU=Admins,DC=dept,DC=example.",AC-2; AC-6,"CN=old-backup,OU=Admins,DC=dept,DC=example"
+exposure,stale-privileged-account,old-backup,"Replicated LastLogonDate is at least 90 days old for CN=old-backup,OU=Admins,DC=dept,DC=example.",AC-2; AC-6,"CN=old-backup,OU=Admins,DC=dept,DC=example"
 exposure,orphaned-admincount,former-admin,"Indicator present for CN=former-admin,OU=Staff,DC=dept,DC=example.",AC-6,"CN=former-admin,OU=Staff,DC=dept,DC=example"
 exposure,password-not-required,legacy-user,"Indicator present for CN=legacy-user,OU=Staff,DC=dept,DC=example.",IA-2,"CN=legacy-user,OU=Staff,DC=dept,DC=example"
 exposure,pre-windows-2000-member,legacy-user,"Indicator present for CN=legacy-user,OU=Staff,DC=dept,DC=example.",AC-6,"CN=legacy-user,OU=Staff,DC=dept,DC=example"
@@ -19,10 +19,10 @@ conditional_access,legacy-block-gap,legacy-group-exclusion,No applicable block p
 conditional_access,mfa-coverage-gap,mfa-user-exclusion,Password-only sign-in is allowed.,IA-2; 164.312(a)(1),
 monitoring,disabled-account-signin,bea@dept.example,Successful sign-in after disablement or departure.,AU-6; 164.312(b); AC-2,SIGN-D1
 monitoring,disabled-account-signin,state-only@dept.example,Successful sign-in after disablement or departure.,AU-6; 164.312(b); AC-2,SIGN-D5
-monitoring,mfa-fatigue,alex@dept.example,3 MFA denials followed by success.,AU-6; 164.312(b); IA-2,"SIGN-M0, SIGN-M1, SIGN-M2, SIGN-M3"
+monitoring,mfa-fatigue,alex@dept.example,3 MFA denials followed by a successful push.,AU-6; 164.312(b); IA-2,"SIGN-M0, SIGN-M1, SIGN-M2, SIGN-M3"
 monitoring,impossible-travel,eli@dept.example,8498 km in 0.50 hours.,AU-6; 164.312(b),"SIGN-V1, SIGN-V2"
 monitoring,password-spray,198.51.100.20,5 users failed password checks in the 2026-10-15T08:00:00+00:00 window.,AU-6; 164.312(b); IA-2,"SIGN-S1, SIGN-S2, SIGN-S3, SIGN-S4, SIGN-S5"
-monitoring,unapproved-role-add,admin-alex@dept.example,admin-dev@dept.example assigned User Administrator outside approved scope.,AU-6; 164.312(b); AC-2; AC-6,AUD-02
+monitoring,unapproved-role-add,admin-alex@dept.example,admin-dev@dept.example assigned User Administrator without a matching approval.,AU-6; 164.312(b); AC-2; AC-6,AUD-02
 data_access,broad-sensitive-acl,\\files.dept.example\records\Health,DEPT\Domain Users has inherited ReadAndExecute.,AC-6; AU-6; 164.312(a)(1); 164.312(b),DEPT\Domain Users
 data_access,outside-owning-group,guest@dept.example,\\files.dept.example\records\Health\October,AC-6; AU-6; 164.312(a)(1); 164.312(b),FILE-04
 data_access,labeled-permission-change,alex@dept.example,\\files.dept.example\records\Health,AC-6; AU-6; 164.312(a)(1); 164.312(b),FILE-06

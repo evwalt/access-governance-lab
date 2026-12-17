@@ -1,6 +1,7 @@
 """Evaluate the supported subset of Microsoft Graph Conditional Access policies."""
 
 import json
+from uuid import UUID
 
 from .common import Finding, Result, read_yaml
 
@@ -12,18 +13,33 @@ SUPPORTED_APPS = {"includeApplications", "excludeApplications"}
 BUILT_IN = {"block", "mfa", "compliantDevice", "domainJoinedDevice"}
 
 
+def is_app_id(value):
+    try:
+        return str(UUID(value)) == value.lower()
+    except ValueError:
+        return False
+
+
 def validate(policy):
     conditions = policy["conditions"]
+    apps = conditions["applications"]
     grants = policy["grantControls"]
+    controls = grants.get("builtInControls", [])
     strength = grants.get("authenticationStrength")
+    for field in sorted(SUPPORTED_APPS):
+        for selector in apps.get(field, []):
+            if field == "includeApplications" and selector == "All":
+                continue
+            if not is_app_id(selector):
+                raise ValueError(f'Unsupported application selector {selector!r} in {policy["displayName"]}')
     if (set(conditions) - SUPPORTED_CONDITIONS
             or set(conditions["users"]) - SUPPORTED_USERS
-            or set(conditions["applications"]) - SUPPORTED_APPS
+            or set(apps) - SUPPORTED_APPS
             or set(grants) - {"operator", "builtInControls", "authenticationStrength"}
-            or set(grants.get("builtInControls", [])) - BUILT_IN
-            or not (grants.get("builtInControls") or strength)
+            or set(controls) - BUILT_IN
+            or not (controls or strength)
             or grants["operator"] not in {"AND", "OR"}
-            or (strength and strength["id"] != RESISTANT_STRENGTH)
+            or (strength and (strength["id"] != RESISTANT_STRENGTH or "mfa" in controls))
             or policy.get("sessionControls")
             or policy["state"] not in {"enabled", "disabled", "enabledForReportingButNotEnforced"}):
         raise ValueError(f'Unsupported Conditional Access policy: {policy["displayName"]}')
@@ -40,11 +56,13 @@ def applies(policy, scenario):
                 or bool(set(scenario["roles"]) & set(users.get(f"{prefix}Roles", []))))
 
     apps = conditions["applications"]
-    included = apps["includeApplications"]
+    included = {value.lower() for value in apps["includeApplications"]}
+    excluded = {value.lower() for value in apps.get("excludeApplications", [])}
+    app_id = scenario["app_id"].lower()
     clients = conditions["clientAppTypes"]
     return (scope("include") and not scope("exclude")
-            and ("All" in included or scenario["app_id"] in included)
-            and scenario["app_id"] not in apps.get("excludeApplications", [])
+            and ("all" in included or app_id in included)
+            and app_id not in excluded
             and ("all" in clients or scenario["client"] in clients))
 
 

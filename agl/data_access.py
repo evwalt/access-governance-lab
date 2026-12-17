@@ -27,7 +27,10 @@ def run(root, as_of):
         label = label_for(ace["path"])
         identity = ace["identity"].rsplit("\\", 1)[-1].casefold()
         rights = {right.strip().casefold() for right in ace["rights"].split(",")}
+        flags = ace.get("propagation_flags") or ""
+        propagation = {flag.strip().casefold() for flag in flags.split(",")}
         if (label and label["sensitive"] and identity in BROAD
+                and flags.strip() and "inheritonly" not in propagation
                 and ace["access_control_type"].casefold() == "allow" and rights & READ_RIGHTS):
             inheritance = "inherited" if truth(ace["inherited"]) else "explicit"
             findings.append(Finding("broad-sensitive-acl", ace["path"],
@@ -44,7 +47,8 @@ def run(root, as_of):
         upn = event["identity"].casefold()
         profile = access.get(upn, {})
         if event["action"] == "read" and label["sensitive"]:
-            if label["owner_group"] not in profile.get("groups", []):
+            groups = {group.casefold() for group in profile.get("groups", [])}
+            if label["owner_group"].casefold() not in groups:
                 findings.append(Finding("outside-owning-group", upn, event["path"],
                                         CONTROLS, event["id"]))
             reads[upn, timestamp.date()] += int(event["files"])

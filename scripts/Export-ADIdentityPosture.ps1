@@ -27,6 +27,7 @@ Get-ADUser -Filter * -Server $Server -Properties PasswordNeverExpires, ServicePr
             ForEach-Object { $_.SID.Value })
         [pscustomobject]@{
             SamAccountName = $user.SamAccountName
+            SID = $user.SID.Value
             DistinguishedName = $user.DistinguishedName
             ObjectClass = $user.ObjectClass
             PasswordNeverExpires = $user.PasswordNeverExpires

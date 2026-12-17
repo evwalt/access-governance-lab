@@ -16,6 +16,7 @@ $Folder | ForEach-Object {
             identity = $ace.IdentityReference.Value
             rights = $ace.FileSystemRights.ToString()
             inherited = $ace.IsInherited
+            propagation_flags = $ace.PropagationFlags.ToString()
             access_control_type = $ace.AccessControlType.ToString()
         }
     }

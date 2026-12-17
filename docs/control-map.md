@@ -1,10 +1,10 @@
 # Control map
 
-The evidence pack associates synthetic findings and review decisions with the controls below. A reviewer can trace each finding to its source row or scenario and use that material to assess the operation of a control.
+The evidence pack maps synthetic findings and review decisions to the controls below. A reviewer can trace each example to its source row or scenario.
 
 | Control | Requirement | Lab evidence |
 | --- | --- | --- |
-| AC-2 | Account management | Approved lifecycle plan, effective leaver drift, enabled-state timeline, and recertification decisions |
+| AC-2 | Account management | Lifecycle plan derived from approved HR events, effective leaver drift, enabled-state timeline, and recertification decisions |
 | AC-5 | Separation of duties | Conflict results across the privileged register and business assignments joined by person |
 | AC-6 | Least privilege | Managed-group drift, privileged assignments, AD indicators, broad file grants, and revocation verification |
 | IA-2 | Identification and authentication | Privileged MFA registrations, Conditional Access evaluations, and authentication monitoring cases |
