@@ -1,0 +1,7 @@
+employee_id,upn,ad_present,entra_present,ad_enabled,entra_enabled,created,last_signin,entra_groups,ad_groups,licenses,app_roles
+E001,alex@dept.example,true,true,true,true,2026-09-01T00:00:00Z,2026-10-14T08:00:00Z,20000000-0000-4000-8000-000000000001,Case-Workers|Print-Users,SPE_E3,Case worker
+E002,bea@dept.example,true,true,false,true,2026-01-01T00:00:00Z,2026-10-11T08:00:00Z,20000000-0000-4000-8000-000000000001,Case-Workers,SPE_E3,Case worker
+E003,cam@dept.example,true,true,false,false,2026-01-01T00:00:00Z,2026-10-08T08:00:00Z,,,,
+E004,dev@dept.example,true,true,true,true,2026-10-01T00:00:00Z,2026-10-14T08:00:00Z,20000000-0000-4000-8000-000000000001,Case-Workers,SPE_E3,Case worker
+E007,gio@dept.example,true,true,true,true,2026-01-01T00:00:00Z,2026-07-17T18:00:00Z,20000000-0000-4000-8000-000000000001,Case-Workers,SPE_E3,Case worker
+X001,orphan@dept.example,true,true,true,true,2026-09-01T00:00:00Z,2026-10-14T07:00:00Z,,,,

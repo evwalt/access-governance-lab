@@ -1,0 +1,4 @@
+app,upn,entitlement,decision,reviewer,date,comment
+Case management,alex@dept.example,Case worker,remove,owner-case@dept.example,2026-10-03,Supervisor role replaced worker access
+Case management,dev@dept.example,Case worker,keep,owner-case@dept.example,2026-10-03,Current case assignment
+Microsoft 365,cam@dept.example,SPE_E3,remove,owner-m365@dept.example,2026-10-04,Departure confirmed

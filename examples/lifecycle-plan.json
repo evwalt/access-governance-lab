@@ -1,0 +1,155 @@
+{
+  "as_of": "2026-10-15T18:00:00+00:00",
+  "actions": [
+    {
+      "employee_id": "E001",
+      "upn": "alex@dept.example",
+      "event": "mover",
+      "effective": "2026-10-01",
+      "ticket": "CHG-1002",
+      "identity_source": "synced",
+      "sam_account_name": "alex",
+      "display_name": "Alex Ortiz",
+      "enabled": true,
+      "changes": {
+        "entra_groups": {
+          "add": [
+            "20000000-0000-4000-8000-000000000002"
+          ],
+          "remove": [
+            "20000000-0000-4000-8000-000000000001"
+          ]
+        },
+        "ad_groups": {
+          "add": [
+            "Case-Supervisors"
+          ],
+          "remove": [
+            "Case-Workers"
+          ]
+        },
+        "app_roles": {
+          "add": [
+            "Case supervisor"
+          ],
+          "remove": [
+            "Case worker"
+          ]
+        },
+        "licenses": {
+          "add": [],
+          "remove": []
+        }
+      }
+    },
+    {
+      "employee_id": "E002",
+      "upn": "bea@dept.example",
+      "event": "leaver",
+      "effective": "2026-10-10",
+      "ticket": "CHG-1003",
+      "identity_source": "synced",
+      "sam_account_name": "bea",
+      "display_name": "Bea Lin",
+      "enabled": false,
+      "changes": {
+        "entra_groups": {
+          "add": [],
+          "remove": [
+            "20000000-0000-4000-8000-000000000001"
+          ]
+        },
+        "ad_groups": {
+          "add": [],
+          "remove": [
+            "Case-Workers"
+          ]
+        },
+        "app_roles": {
+          "add": [],
+          "remove": [
+            "Case worker"
+          ]
+        },
+        "licenses": {
+          "add": [],
+          "remove": [
+            "SPE_E3"
+          ]
+        }
+      }
+    },
+    {
+      "employee_id": "E005",
+      "upn": "eli@dept.example",
+      "event": "joiner",
+      "effective": "2026-10-15",
+      "ticket": "CHG-1007",
+      "identity_source": "synced",
+      "sam_account_name": "eli",
+      "display_name": "Eli Mensah",
+      "enabled": true,
+      "changes": {
+        "entra_groups": {
+          "add": [
+            "20000000-0000-4000-8000-000000000001"
+          ],
+          "remove": []
+        },
+        "ad_groups": {
+          "add": [
+            "Case-Workers"
+          ],
+          "remove": []
+        },
+        "app_roles": {
+          "add": [
+            "Case worker"
+          ],
+          "remove": []
+        },
+        "licenses": {
+          "add": [
+            "SPE_E3"
+          ],
+          "remove": []
+        }
+      }
+    },
+    {
+      "employee_id": "E008",
+      "upn": "hana@dept.example",
+      "event": "joiner",
+      "effective": "2026-10-15",
+      "ticket": "CHG-1010",
+      "identity_source": "cloud",
+      "sam_account_name": "hana",
+      "display_name": "Hana Cruz",
+      "enabled": true,
+      "changes": {
+        "entra_groups": {
+          "add": [
+            "20000000-0000-4000-8000-000000000001"
+          ],
+          "remove": []
+        },
+        "ad_groups": {
+          "add": [],
+          "remove": []
+        },
+        "app_roles": {
+          "add": [
+            "Case worker"
+          ],
+          "remove": []
+        },
+        "licenses": {
+          "add": [
+            "SPE_E3"
+          ],
+          "remove": []
+        }
+      }
+    }
+  ]
+}

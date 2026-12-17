@@ -1,0 +1,33 @@
+accounts:
+  - {upn: admin-alex@dept.example, mail_enabled: true, daily_use: true}
+  - {upn: admin-dev@dept.example, mail_enabled: false, daily_use: false}
+  - {upn: admin-lee@dept.example, mail_enabled: false, daily_use: false}
+assignments:
+  - upn: admin-alex@dept.example
+    person_id: E001
+    system: Entra directory role
+    role: User Administrator
+    state: active
+    owner: Identity operations
+    justification: Directory support during onboarding
+    expiry: null
+  - upn: admin-dev@dept.example
+    person_id: E004
+    system: Entra directory role (PIM)
+    role: Privileged Role Administrator
+    state: eligible
+    owner: Identity governance
+    justification: Scheduled quarterly role validation
+    expiry: 2026-11-15
+  - upn: admin-lee@dept.example
+    person_id: E009
+    system: AD protected group
+    role: Backup Operators
+    state: active
+    owner: Directory operations
+    justification: Approved restore exercise ended
+    expiry: 2026-10-10
+business_roles:
+  - {person_id: E001, role: Audit log administrator}
+  - {person_id: E005, role: Access request submitter}
+  - {person_id: E007, role: Access request approver}

@@ -1,0 +1,15 @@
+CASE_WORKER:
+  entra_groups: ["20000000-0000-4000-8000-000000000001"]
+  ad_groups: [Case-Workers]
+  license: SPE_E3
+  app_roles: [Case worker]
+CASE_SUPERVISOR:
+  entra_groups: ["20000000-0000-4000-8000-000000000002"]
+  ad_groups: [Case-Supervisors]
+  license: SPE_E3
+  app_roles: [Case supervisor]
+CLOUD_CASE_WORKER:
+  entra_groups: ["20000000-0000-4000-8000-000000000001"]
+  ad_groups: []
+  license: SPE_E3
+  app_roles: [Case worker]

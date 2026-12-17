@@ -1,0 +1,20 @@
+// Run every five minutes. The lookback includes the full 15 minutes before each new success.
+let Source = SigninLogs
+    | where TimeGenerated >= ago(20m)
+    | extend UPN = tolower(UserPrincipalName);
+let Successes = Source
+    | where tostring(ResultType) == "0"
+    | project UPN, SuccessTime = TimeGenerated, SuccessId = Id, AuthenticationRequirement;
+Source
+| where tostring(ResultType) == "500121" and AuthenticationRequirement == "multiFactorAuthentication"
+| mv-apply Step = parse_json(AuthenticationDetails) on (
+    where tostring(Step.authenticationStepResultDetail) == "MFA denied; user declined the authentication"
+    | take 1
+)
+| project UPN, DenialTime = TimeGenerated, DenialId = Id
+| join kind=inner Successes on UPN
+| where SuccessTime > DenialTime and SuccessTime - DenialTime <= 15m
+| summarize arg_min(SuccessTime, *) by UPN, DenialId
+| where SuccessTime >= ago(5m) and AuthenticationRequirement == "multiFactorAuthentication"
+| summarize Denials = make_set(DenialId) by UPN, SuccessId, SuccessTime
+| where array_length(Denials) >= 3

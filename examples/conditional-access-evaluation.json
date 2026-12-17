@@ -1,0 +1,88 @@
+[
+  {
+    "scenario": "staff-password",
+    "decision": "grant-unsatisfied",
+    "policies": [
+      "Require multifactor authentication"
+    ]
+  },
+  {
+    "scenario": "staff-mfa",
+    "decision": "allow",
+    "policies": [
+      "Require multifactor authentication"
+    ]
+  },
+  {
+    "scenario": "admin-push",
+    "decision": "grant-unsatisfied",
+    "policies": [
+      "Require multifactor authentication",
+      "Require phishing-resistant MFA for admins"
+    ]
+  },
+  {
+    "scenario": "admin-fido2",
+    "decision": "allow",
+    "policies": [
+      "Require multifactor authentication",
+      "Require phishing-resistant MFA for admins"
+    ]
+  },
+  {
+    "scenario": "legacy-block",
+    "decision": "block",
+    "policies": [
+      "Require multifactor authentication",
+      "Block legacy authentication"
+    ]
+  },
+  {
+    "scenario": "legacy-group-exclusion",
+    "decision": "grant-unsatisfied",
+    "policies": [
+      "Require multifactor authentication"
+    ]
+  },
+  {
+    "scenario": "mfa-user-exclusion",
+    "decision": "allow",
+    "policies": []
+  },
+  {
+    "scenario": "case-unmanaged",
+    "decision": "grant-unsatisfied",
+    "policies": [
+      "Require multifactor authentication",
+      "Require compliant or hybrid-joined device for case management"
+    ]
+  },
+  {
+    "scenario": "case-compliant",
+    "decision": "allow",
+    "policies": [
+      "Require multifactor authentication",
+      "Require compliant or hybrid-joined device for case management"
+    ]
+  },
+  {
+    "scenario": "case-hybrid",
+    "decision": "allow",
+    "policies": [
+      "Require multifactor authentication",
+      "Require compliant or hybrid-joined device for case management"
+    ]
+  },
+  {
+    "scenario": "emergency-modern",
+    "decision": "allow",
+    "policies": []
+  },
+  {
+    "scenario": "emergency-legacy",
+    "decision": "block",
+    "policies": [
+      "Block legacy authentication"
+    ]
+  }
+]

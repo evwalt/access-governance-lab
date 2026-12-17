@@ -1,0 +1,6 @@
+export_date: 2026-09-25
+assignments:
+  - {app: Case management, upn: alex@dept.example, entitlement: Case worker}
+  - {app: Case management, upn: bea@dept.example, entitlement: Case worker}
+  - {app: Case management, upn: dev@dept.example, entitlement: Case worker}
+  - {app: Microsoft 365, upn: cam@dept.example, entitlement: SPE_E3}

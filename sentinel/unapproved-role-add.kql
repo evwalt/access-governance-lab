@@ -1,0 +1,23 @@
+// ApprovedRoleChanges columns: CorrelationId, Actor, Target, Role, Start, End, Approved, Ticket.
+let Adds = AuditLogs
+    | where TimeGenerated >= ago(5m) and OperationName == "Add member to role" and Result =~ "success"
+    | mv-expand Resource = TargetResources
+    | where tostring(Resource.type) == "User"
+    | mv-expand Property = Resource.modifiedProperties
+    | where tostring(Property.displayName) == "Role.DisplayName"
+    | extend Target = tolower(tostring(Resource.userPrincipalName)),
+             Role = tolower(tostring(parse_json(tostring(Property.newValue)))),
+             Actor = tolower(coalesce(tostring(InitiatedBy.user.userPrincipalName),
+                                      tostring(InitiatedBy.app.servicePrincipalId)))
+    | project Id, TimeGenerated, CorrelationId = tostring(CorrelationId), Actor, Target, Role;
+let Changes = _GetWatchlist('ApprovedRoleChanges')
+    | where tolower(tostring(Approved)) == "true" and isnotempty(tostring(Ticket))
+    | project CorrelationId = tostring(CorrelationId), Actor = tolower(tostring(Actor)),
+              Target = tolower(tostring(Target)), Role = tolower(tostring(Role)),
+              Start = todatetime(Start), End = todatetime(End);
+let Covered = Adds
+    | join kind=inner Changes on CorrelationId, Actor, Target, Role
+    | where TimeGenerated between (Start .. End)
+    | project Id, Actor, Target, Role;
+Adds
+| join kind=leftanti Covered on Id, Actor, Target, Role

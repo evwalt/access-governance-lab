@@ -1,0 +1,3 @@
+admin-alex@dept.example: [sms, authenticatorPush]
+admin-dev@dept.example: [fido2]
+admin-lee@dept.example: [windowsHelloForBusiness]

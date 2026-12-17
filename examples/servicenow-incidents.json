@@ -1,0 +1,50 @@
+[
+  {
+    "short_description": "CASE-0001 disabled-account-signin: bea@dept.example",
+    "description": "Successful sign-in after disablement or departure.\nEvidence: SIGN-D1\nVerify account disablement, session revocation, and sync.",
+    "assignment_group": "Identity operations",
+    "urgency": "1",
+    "impact": "2",
+    "cmdb_ci": "Department identity service"
+  },
+  {
+    "short_description": "CASE-0002 disabled-account-signin: state-only@dept.example",
+    "description": "Successful sign-in after disablement or departure.\nEvidence: SIGN-D5\nVerify account disablement, session revocation, and sync.",
+    "assignment_group": "Identity operations",
+    "urgency": "1",
+    "impact": "2",
+    "cmdb_ci": "Department identity service"
+  },
+  {
+    "short_description": "CASE-0003 mfa-fatigue: alex@dept.example",
+    "description": "3 MFA denials followed by success.\nEvidence: SIGN-M0, SIGN-M1, SIGN-M2, SIGN-M3\nConfirm the prompts with the user and revoke suspicious sessions.",
+    "assignment_group": "Identity operations",
+    "urgency": "1",
+    "impact": "2",
+    "cmdb_ci": "Department identity service"
+  },
+  {
+    "short_description": "CASE-0004 impossible-travel: eli@dept.example",
+    "description": "8498 km in 0.50 hours.\nEvidence: SIGN-V1, SIGN-V2\nCheck VPN egress, travel, and sign-in context.",
+    "assignment_group": "Security operations",
+    "urgency": "2",
+    "impact": "2",
+    "cmdb_ci": "Department identity service"
+  },
+  {
+    "short_description": "CASE-0005 password-spray: 198.51.100.20",
+    "description": "5 users failed password checks in the 2026-10-15T08:00:00+00:00 window.\nEvidence: SIGN-S1, SIGN-S2, SIGN-S3, SIGN-S4, SIGN-S5\nReview source activity and affected accounts.",
+    "assignment_group": "Identity operations",
+    "urgency": "1",
+    "impact": "2",
+    "cmdb_ci": "Department identity service"
+  },
+  {
+    "short_description": "CASE-0006 unapproved-role-add: admin-alex@dept.example",
+    "description": "admin-dev@dept.example assigned User Administrator outside approved scope.\nEvidence: AUD-02\nValidate the assignment with the owner and remove if unauthorized.",
+    "assignment_group": "Identity governance",
+    "urgency": "1",
+    "impact": "2",
+    "cmdb_ci": "Department identity service"
+  }
+]

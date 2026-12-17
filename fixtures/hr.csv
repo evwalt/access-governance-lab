@@ -1,0 +1,11 @@
+employee_id,upn,sam_account_name,display_name,identity_source,event,effective,job_code,prior_job_code,approved,ticket
+E001,alex@dept.example,alex,Alex Ortiz,synced,joiner,2026-09-01,CASE_WORKER,,true,CHG-1001
+E001,alex@dept.example,alex,Alex Ortiz,synced,mover,2026-10-01,CASE_SUPERVISOR,CASE_WORKER,true,CHG-1002
+E002,bea@dept.example,bea,Bea Lin,synced,leaver,2026-10-10,CASE_WORKER,,true,CHG-1003
+E003,cam@dept.example,cam,Cam Reyes,synced,leaver,2026-10-09,CASE_WORKER,,true,CHG-1004
+E004,dev@dept.example,dev,Dev Rao,synced,joiner,2026-10-01,CASE_WORKER,,true,CHG-1005
+E004,dev@dept.example,dev,Dev Rao,synced,leaver,2026-10-16,CASE_WORKER,,true,CHG-1006
+E005,eli@dept.example,eli,Eli Mensah,synced,joiner,2026-10-15,CASE_WORKER,,true,CHG-1007
+E006,fox@dept.example,fox,Fox Park,synced,joiner,2026-10-14,CASE_WORKER,,false,CHG-1008
+E007,gio@dept.example,gio,Gio Mora,synced,joiner,2026-09-01,CASE_WORKER,,true,CHG-1009
+E008,hana@dept.example,hana,Hana Cruz,cloud,joiner,2026-10-15,CLOUD_CASE_WORKER,,true,CHG-1010

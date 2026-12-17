@@ -1,0 +1,7 @@
+id,timestamp,path,identity,action,files
+FILE-01,2026-10-15T10:00:00Z,\\files.dept.example\records\Health\October,alex@dept.example,read,25
+FILE-02,2026-10-15T10:15:00Z,\\files.dept.example\records\Health\October,alex@dept.example,read,42
+FILE-03,2026-10-15T11:05:00Z,\\files.dept.example\records\Health\October,dev@dept.example,read,15
+FILE-04,2026-10-15T11:30:00Z,\\files.dept.example\records\Health\October,guest@dept.example,read,1
+FILE-05,2026-10-15T11:35:00Z,\\files.dept.example\records\Training,guest@dept.example,read,2
+FILE-06,2026-10-15T12:30:00Z,\\files.dept.example\records\Health,alex@dept.example,permissions_changed,0

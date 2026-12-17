@@ -1,0 +1,3 @@
+alex@dept.example: {groups: [Case-Workers], daily_baseline: 20}
+dev@dept.example: {groups: [Case-Workers], daily_baseline: 18}
+guest@dept.example: {groups: [Training-Readers], daily_baseline: 8}

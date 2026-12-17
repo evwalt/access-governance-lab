@@ -1,0 +1,268 @@
+[
+  {
+    "id": "CASE-0001",
+    "who": "bea@dept.example",
+    "what": "disabled-account-signin",
+    "detail": "Successful sign-in after disablement or departure.",
+    "evidence_rows": [
+      {
+        "Id": "SIGN-D1",
+        "TimeGenerated": "2026-10-11T08:00:00Z",
+        "UserPrincipalName": "bea@dept.example",
+        "IPAddress": "192.0.2.10",
+        "Location": "US",
+        "ResultType": "0",
+        "AuthenticationRequirement": "singleFactorAuthentication",
+        "ConditionalAccessStatus": "success",
+        "AuthenticationDetails": []
+      }
+    ],
+    "severity": "high",
+    "recommended_action": "Verify account disablement, session revocation, and sync.",
+    "owner": "Identity operations",
+    "controls": "AU-6; 164.312(b); AC-2"
+  },
+  {
+    "id": "CASE-0002",
+    "who": "state-only@dept.example",
+    "what": "disabled-account-signin",
+    "detail": "Successful sign-in after disablement or departure.",
+    "evidence_rows": [
+      {
+        "Id": "SIGN-D5",
+        "TimeGenerated": "2026-10-14T11:00:00Z",
+        "UserPrincipalName": "state-only@dept.example",
+        "IPAddress": "192.0.2.10",
+        "Location": "US",
+        "ResultType": "0",
+        "AuthenticationRequirement": "singleFactorAuthentication",
+        "ConditionalAccessStatus": "success",
+        "AuthenticationDetails": []
+      }
+    ],
+    "severity": "high",
+    "recommended_action": "Verify account disablement, session revocation, and sync.",
+    "owner": "Identity operations",
+    "controls": "AU-6; 164.312(b); AC-2"
+  },
+  {
+    "id": "CASE-0003",
+    "who": "alex@dept.example",
+    "what": "mfa-fatigue",
+    "detail": "3 MFA denials followed by success.",
+    "evidence_rows": [
+      {
+        "Id": "SIGN-M0",
+        "TimeGenerated": "2026-10-15T09:00:00Z",
+        "UserPrincipalName": "alex@dept.example",
+        "IPAddress": "192.0.2.10",
+        "Location": "US",
+        "ResultType": "500121",
+        "AuthenticationRequirement": "multiFactorAuthentication",
+        "ConditionalAccessStatus": "failure",
+        "AuthenticationDetails": [
+          {
+            "authenticationStepResultDetail": "MFA denied; user declined the authentication",
+            "succeeded": false
+          }
+        ]
+      },
+      {
+        "Id": "SIGN-M1",
+        "TimeGenerated": "2026-10-15T09:01:00Z",
+        "UserPrincipalName": "alex@dept.example",
+        "IPAddress": "192.0.2.10",
+        "Location": "US",
+        "ResultType": "500121",
+        "AuthenticationRequirement": "multiFactorAuthentication",
+        "ConditionalAccessStatus": "failure",
+        "AuthenticationDetails": [
+          {
+            "authenticationStepResultDetail": "MFA denied; user declined the authentication",
+            "succeeded": false
+          }
+        ]
+      },
+      {
+        "Id": "SIGN-M2",
+        "TimeGenerated": "2026-10-15T09:02:00Z",
+        "UserPrincipalName": "alex@dept.example",
+        "IPAddress": "192.0.2.10",
+        "Location": "US",
+        "ResultType": "500121",
+        "AuthenticationRequirement": "multiFactorAuthentication",
+        "ConditionalAccessStatus": "failure",
+        "AuthenticationDetails": [
+          {
+            "authenticationStepResultDetail": "MFA denied; user declined the authentication",
+            "succeeded": false
+          }
+        ]
+      },
+      {
+        "Id": "SIGN-M3",
+        "TimeGenerated": "2026-10-15T09:05:00Z",
+        "UserPrincipalName": "alex@dept.example",
+        "IPAddress": "192.0.2.10",
+        "Location": "US",
+        "ResultType": "0",
+        "AuthenticationRequirement": "multiFactorAuthentication",
+        "ConditionalAccessStatus": "success",
+        "AuthenticationDetails": []
+      }
+    ],
+    "severity": "high",
+    "recommended_action": "Confirm the prompts with the user and revoke suspicious sessions.",
+    "owner": "Identity operations",
+    "controls": "AU-6; 164.312(b); IA-2"
+  },
+  {
+    "id": "CASE-0004",
+    "who": "eli@dept.example",
+    "what": "impossible-travel",
+    "detail": "8498 km in 0.50 hours.",
+    "evidence_rows": [
+      {
+        "Id": "SIGN-V1",
+        "TimeGenerated": "2026-10-15T10:00:00Z",
+        "UserPrincipalName": "eli@dept.example",
+        "IPAddress": "192.0.2.10",
+        "Location": "US",
+        "ResultType": "0",
+        "AuthenticationRequirement": "singleFactorAuthentication",
+        "ConditionalAccessStatus": "success",
+        "AuthenticationDetails": [],
+        "LocationDetails": {
+          "geoCoordinates": {
+            "latitude": 38.58,
+            "longitude": -121.49
+          }
+        }
+      },
+      {
+        "Id": "SIGN-V2",
+        "TimeGenerated": "2026-10-15T10:30:00Z",
+        "UserPrincipalName": "eli@dept.example",
+        "IPAddress": "203.0.113.10",
+        "Location": "GB",
+        "ResultType": "0",
+        "AuthenticationRequirement": "singleFactorAuthentication",
+        "ConditionalAccessStatus": "success",
+        "AuthenticationDetails": [],
+        "LocationDetails": {
+          "geoCoordinates": {
+            "latitude": 51.5,
+            "longitude": -0.12
+          }
+        }
+      }
+    ],
+    "severity": "medium",
+    "recommended_action": "Check VPN egress, travel, and sign-in context.",
+    "owner": "Security operations",
+    "controls": "AU-6; 164.312(b)"
+  },
+  {
+    "id": "CASE-0005",
+    "who": "198.51.100.20",
+    "what": "password-spray",
+    "detail": "5 users failed password checks in the 2026-10-15T08:00:00+00:00 window.",
+    "evidence_rows": [
+      {
+        "Id": "SIGN-S1",
+        "TimeGenerated": "2026-10-15T08:01:00Z",
+        "UserPrincipalName": "alex@dept.example",
+        "IPAddress": "198.51.100.20",
+        "Location": "US",
+        "ResultType": "50126",
+        "AuthenticationRequirement": "singleFactorAuthentication",
+        "ConditionalAccessStatus": "failure",
+        "AuthenticationDetails": []
+      },
+      {
+        "Id": "SIGN-S2",
+        "TimeGenerated": "2026-10-15T08:02:00Z",
+        "UserPrincipalName": "bea@dept.example",
+        "IPAddress": "198.51.100.20",
+        "Location": "US",
+        "ResultType": "50126",
+        "AuthenticationRequirement": "singleFactorAuthentication",
+        "ConditionalAccessStatus": "failure",
+        "AuthenticationDetails": []
+      },
+      {
+        "Id": "SIGN-S3",
+        "TimeGenerated": "2026-10-15T08:03:00Z",
+        "UserPrincipalName": "cam@dept.example",
+        "IPAddress": "198.51.100.20",
+        "Location": "US",
+        "ResultType": "50126",
+        "AuthenticationRequirement": "singleFactorAuthentication",
+        "ConditionalAccessStatus": "failure",
+        "AuthenticationDetails": []
+      },
+      {
+        "Id": "SIGN-S4",
+        "TimeGenerated": "2026-10-15T08:04:00Z",
+        "UserPrincipalName": "dev@dept.example",
+        "IPAddress": "198.51.100.20",
+        "Location": "US",
+        "ResultType": "50126",
+        "AuthenticationRequirement": "singleFactorAuthentication",
+        "ConditionalAccessStatus": "failure",
+        "AuthenticationDetails": []
+      },
+      {
+        "Id": "SIGN-S5",
+        "TimeGenerated": "2026-10-15T08:05:00Z",
+        "UserPrincipalName": "eli@dept.example",
+        "IPAddress": "198.51.100.20",
+        "Location": "US",
+        "ResultType": "50126",
+        "AuthenticationRequirement": "singleFactorAuthentication",
+        "ConditionalAccessStatus": "failure",
+        "AuthenticationDetails": []
+      }
+    ],
+    "severity": "high",
+    "recommended_action": "Review source activity and affected accounts.",
+    "owner": "Identity operations",
+    "controls": "AU-6; 164.312(b); IA-2"
+  },
+  {
+    "id": "CASE-0006",
+    "who": "admin-alex@dept.example",
+    "what": "unapproved-role-add",
+    "detail": "admin-dev@dept.example assigned User Administrator outside approved scope.",
+    "evidence_rows": [
+      {
+        "Id": "AUD-02",
+        "TimeGenerated": "2026-10-15T09:16:00Z",
+        "OperationName": "Add member to role",
+        "Result": "success",
+        "CorrelationId": "30000000-0000-4000-8000-000000000001",
+        "InitiatedBy": {
+          "user": {
+            "userPrincipalName": "admin-dev@dept.example"
+          }
+        },
+        "TargetResources": [
+          {
+            "type": "User",
+            "userPrincipalName": "admin-alex@dept.example",
+            "modifiedProperties": [
+              {
+                "displayName": "Role.DisplayName",
+                "newValue": "\"User Administrator\""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "severity": "high",
+    "recommended_action": "Validate the assignment with the owner and remove if unauthorized.",
+    "owner": "Identity governance",
+    "controls": "AU-6; 164.312(b); AC-2; AC-6"
+  }
+]

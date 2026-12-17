@@ -1,0 +1,6 @@
+SamAccountName,DistinguishedName,ObjectClass,PasswordNeverExpires,ServicePrincipalName,TrustedForDelegation,LastLogonDate,whenCreated,adminCount,PasswordNotRequired,IsProtectedGroupMember,EffectiveGroupSids
+svc-case,"CN=svc-case,OU=Service,DC=dept,DC=example",user,true,HTTP/case.dept.example,true,2026-10-12T14:00:00Z,2026-01-01T00:00:00Z,,false,false,
+old-backup,"CN=old-backup,OU=Admins,DC=dept,DC=example",user,false,,false,2026-05-01T00:00:00Z,2026-01-01T00:00:00Z,1,false,true,S-1-5-32-551
+former-admin,"CN=former-admin,OU=Staff,DC=dept,DC=example",user,false,,false,2026-10-14T14:00:00Z,2026-01-01T00:00:00Z,1,false,false,
+legacy-user,"CN=legacy-user,OU=Staff,DC=dept,DC=example",user,false,,false,2026-10-14T14:00:00Z,2026-01-01T00:00:00Z,,true,false,S-1-5-32-554
+dev,"CN=dev,OU=Staff,DC=dept,DC=example",user,false,,false,2026-10-14T14:00:00Z,2026-10-01T00:00:00Z,,false,false,

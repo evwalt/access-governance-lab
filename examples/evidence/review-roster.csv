@@ -1,0 +1,5 @@
+campaign,app,owner,upn,entitlement,due,decision
+2026-Q3,Case management,owner-case@dept.example,alex@dept.example,Case worker,2026-10-05,remove
+2026-Q3,Case management,owner-case@dept.example,bea@dept.example,Case worker,2026-10-05,
+2026-Q3,Case management,owner-case@dept.example,dev@dept.example,Case worker,2026-10-05,keep
+2026-Q3,Microsoft 365,owner-m365@dept.example,cam@dept.example,SPE_E3,2026-10-05,remove

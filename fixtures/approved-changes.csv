@@ -1,0 +1,2 @@
+ticket,correlation_id,actor,target,role,start,end,approved
+CHG-1500,30000000-0000-4000-8000-000000000001,admin-dev@dept.example,admin-lee@dept.example,User Administrator,2026-10-15T09:00:00Z,2026-10-15T10:00:00Z,true

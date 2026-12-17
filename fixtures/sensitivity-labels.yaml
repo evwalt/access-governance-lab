@@ -1,0 +1,2 @@
+'\\files.dept.example\records\Health': {label: Restricted health records, sensitive: true, owner_group: Case-Workers}
+'\\files.dept.example\records\Training': {label: Internal, sensitive: false, owner_group: Training-Readers}

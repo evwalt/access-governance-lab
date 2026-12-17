@@ -1,0 +1,5 @@
+path,identity,rights,inherited,access_control_type
+\\files.dept.example\records\Health,DEPT\Domain Users,ReadAndExecute,true,Allow
+\\files.dept.example\records\Health,DEPT\Case-Workers,Modify,false,Allow
+\\files.dept.example\records\Health,Everyone,FullControl,false,Deny
+\\files.dept.example\records\Training,Authenticated Users,ReadAndExecute,true,Allow
